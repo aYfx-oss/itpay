@@ -1,0 +1,110 @@
+<div class="container mx-auto p-4">
+  <div class="w-full max-w-3xl mx-auto bg-white shadow-md rounded-lg">
+    <div class="p-6">
+      <h2 class="text-2xl font-bold text-gray-800 mb-6">Ajouter une nouvelle institution</h2>
+
+      <!-- Stepper -->
+      <div class="flex items-center justify-center mb-8">
+        <div class="flex items-center">
+          <div class="w-8 h-8 rounded-full flex items-center justify-center text-white" [ngClass]="{'bg-blue-500': currentStep >= 1, 'bg-gray-300': currentStep < 1}">1</div>
+          <p class="ml-2 text-gray-600">Informations de base</p>
+        </div>
+        <div class="flex-auto border-t-2 mx-4" [ngClass]="{'border-blue-500': currentStep > 1, 'border-gray-300': currentStep <= 1}"></div>
+        <div class="flex items-center">
+          <div class="w-8 h-8 rounded-full flex items-center justify-center text-white" [ngClass]="{'bg-blue-500': currentStep >= 2, 'bg-gray-300': currentStep < 2}">2</div>
+          <p class="ml-2 text-gray-600">Contact</p>
+        </div>
+        <div class="flex-auto border-t-2 mx-4" [ngClass]="{'border-blue-500': currentStep > 2, 'border-gray-300': currentStep <= 2}"></div>
+        <div class="flex items-center">
+          <div class="w-8 h-8 rounded-full flex items-center justify-center text-white" [ngClass]="{'bg-blue-500': currentStep === 3, 'bg-gray-300': currentStep < 3}">3</div>
+          <p class="ml-2 text-gray-600">Confirmation</p>
+        </div>
+      </div>
+
+      <form [formGroup]="institutionForm" (ngSubmit)="onSubmit()">
+        <!-- Step 1: Basic Information -->
+        <div *ngIf="currentStep === 1">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label for="name" class="block text-sm font-medium text-gray-700">Nom de l'institution</label>
+              <input type="text" id="name" formControlName="name" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+            </div>
+            <div>
+              <label for="reference" class="block text-sm font-medium text-gray-700">Référence</label>
+              <input type="text" id="reference" formControlName="reference" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+            </div>
+            <div>
+              <label for="country" class="block text-sm font-medium text-gray-700">Pays</label>
+              <input type="text" id="country" formControlName="country" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+            </div>
+            <div>
+                <label for="logo" class="block text-sm font-medium text-gray-700">Logo URL (Temporaire)</label>
+              <input type="text" id="logo" formControlName="logo" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+            </div>
+            <div>
+              <label for="acquirerId" class="block text-sm font-medium text-gray-700">Acquirer ID</label>
+              <input type="text" id="acquirerId" formControlName="acquirerId" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+            </div>
+            <div>
+              <label for="affiliationId" class="block text-sm font-medium text-gray-700">Affiliation ID</label>
+              <input type="text" id="affiliationId" formControlName="affiliationId" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+            </div>
+            <div>
+              <label for="centerId" class="block text-sm font-medium text-gray-700">Centre</label>
+              <select id="centerId" formControlName="centerId" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                <option *ngFor="let center of centers" [value]="center.id">{{ center.name }}</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Contact Information -->
+        <div *ngIf="currentStep === 2" formGroupName="contact">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label for="firstName" class="block text-sm font-medium text-gray-700">Prénom</label>
+              <input type="text" id="firstName" formControlName="firstName" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+            </div>
+            <div>
+              <label for="lastName" class="block text-sm font-medium text-gray-700">Nom</label>
+              <input type="text" id="lastName" formControlName="lastName" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+            </div>
+            <div>
+              <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+              <input type="email" id="email" formControlName="email" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+            </div>
+            <div>
+              <label for="firstPhoneNumber" class="block text-sm font-medium text-gray-700">Téléphone principal</label>
+              <input type="tel" id="firstPhoneNumber" formControlName="firstPhoneNumber" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+            </div>
+            <div>
+              <label for="secondPhoneNumber" class="block text-sm font-medium text-gray-700">Téléphone secondaire</label>
+              <input type="tel" id="secondPhoneNumber" formControlName="secondPhoneNumber" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+            </div>
+            <div>
+              <label for="fax" class="block text-sm font-medium text-gray-700">Fax</label>
+              <input type="tel" id="fax" formControlName="fax" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Confirmation -->
+        <div *ngIf="currentStep === 3">
+          <div class="text-center">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Institution ajoutée avec succès!</h3>
+            <p class="text-gray-600">La nouvelle institution a été ajoutée à la liste.</p>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="flex justify-between mt-8">
+          <button type="button" *ngIf="currentStep > 1" (click)="previousStep()" class="px-4 py-2 bg-gray-300 text-gray-800 rounded-md hover:bg-gray-400">Précédent</button>
+          <div *ngIf="currentStep === 1 || currentStep === 2" class="flex-grow"></div>
+          <button type="button" *ngIf="currentStep === 1" (click)="nextStep()" class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">Suivant</button>
+          <button type="submit" *ngIf="currentStep === 2" class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">Soumettre</button>
+          <button type="button" *ngIf="currentStep === 3" routerLink="/institutions" class="px-4 py-2 bg-green-500 text-white rounded-md hover:bg-green-600">Terminer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
